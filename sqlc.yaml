@@ -1,0 +1,19 @@
+# sqlc.yaml
+# SQLC translates raw SQL queries into fully type-safe Go code.
+# Why SQLC in a Senior Backend Role?
+# - Performance: No reflection overhead or dynamic query building. It matches native database/sql performance.
+# - Safety: Validates SQL syntax and tables against migration files at build time, preventing runtime SQL errors.
+# - Clarity: Keep SQL queries isolated in SQL files, rather than embedding string literals in Go code.
+
+version: "2"
+sql:
+  - schema: "db/migrations/"
+    queries: "db/queries.sql"
+    gen:
+      go:
+        package: "sqlc"
+        out: "db/sqlc"
+        sql_package: "database/sql"
+        overrides:
+          - db_type: "date"
+            go_type: "time.Time"

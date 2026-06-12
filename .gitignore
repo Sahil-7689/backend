@@ -1,0 +1,27 @@
+# Binaries and executable files
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+bin/
+out/
+
+# Local SQLite Database files
+*.db
+*.sqlite
+*.sqlite3
+user_dob.db
+
+# Sensitive local configurations
+.env
+
+# IDE / System files
+.vscode/
+.idea/
+*.suo
+*.sln
+*.swp
+*.swo
+.DS_Store
